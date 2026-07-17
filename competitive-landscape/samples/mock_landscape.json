@@ -1,0 +1,122 @@
+{
+  "segment": "割草机器人(MOCK数据)",
+  "scope_note": "全球家用割草机器人;不含商用/骑乘式。本文件为渲染测试用MOCK,数字皆虚构",
+  "as_of": "2026-07",
+  "share_basis": "shipments",
+  "market": {
+    "size": {"value": "约300万台/年", "period": "2025", "source_ids": [1], "confidence": "med"},
+    "growth": {"value": "+25% YoY (2025)", "pct": 25, "source_ids": [1], "confidence": "med"},
+    "concentration": {"cr3": "58%", "cr5": "76%", "trend": "fragmenting", "note": "无埋线新玩家涌入,老龙头份额被稀释"}
+  },
+  "players": [
+    {
+      "name": "Husqvarna", "ticker": "HUSQ-B.ST", "listed": "subsidiary", "hq": "瑞典",
+      "tier": "leader", "one_liner": "埋线时代的绝对龙头,存量最大,转型无埋线偏慢",
+      "share": {"pct": 30, "period": "2025", "evidence": "两家tracker均值,区间28-32%", "source_ids": [1, 2], "confidence": "med"},
+      "share_history": [{"period": "2023", "pct": 42}, {"period": "2024", "pct": 35}],
+      "tech": {"route": "埋线导航", "position": "落后", "note": "EPOS RTK产品线在追赶,但主力出货仍是埋线", "source_ids": [3]},
+      "biz": {"revenue": "SEK 60亿(机器人部门)", "period": "FY2025", "growth_yoy": "+5%", "growth_pct": 5,
+              "margin": "毛利42%", "trend_note": "增速远低于大盘,份额持续流失", "source_ids": [2], "confidence": "high"},
+      "history": [
+        {"year": 1995, "event": "推出全球第一台商用割草机器人Solar Mower"},
+        {"year": 2013, "event": "Automower系列成为欧洲埋线市场标准"},
+        {"year": 2023, "event": "推出EPOS RTK无埋线方案应对新玩家"}
+      ],
+      "momentum": "declining", "momentum_why": "存量技术被无埋线路线侵蚀,增速大幅跑输大盘"
+    },
+    {
+      "name": "九号公司", "ticker": "689009.SH", "listed": "A", "hq": "中国",
+      "tier": "challenger", "one_liner": "RTK无埋线路线开创者,北美渠道强",
+      "share": {"pct": 18, "period": "2025", "source_ids": [1], "confidence": "med"},
+      "share_history": [{"period": "2023", "pct": 8}, {"period": "2024", "pct": 13}],
+      "tech": {"route": "RTK差分定位", "position": "领先一代", "note": "第三代RTK+视觉融合", "source_ids": [3]},
+      "biz": {"revenue": "¥25亿(割草机器人)", "period": "FY2025", "growth_yoy": "+65%", "growth_pct": 65,
+              "margin": "毛利35%", "trend_note": "连续三年翻倍后仍高增", "source_ids": [4], "confidence": "high"},
+      "history": [
+        {"year": 2021, "event": "发布Navimow,首个消费级RTK无埋线方案"},
+        {"year": 2024, "event": "进入北美市场,与大型渠道商签约"}
+      ],
+      "momentum": "rising", "momentum_why": "押中无埋线路线,增速3倍于大盘,份额快速上升"
+    },
+    {
+      "name": "大疆", "ticker": "", "listed": "private", "hq": "中国",
+      "tier": "entrant", "one_liner": "纯视觉路线降维打击,复用无人机感知栈",
+      "share": {"pct": 9, "period": "2025", "evidence": "上市首年,估算", "source_ids": [1], "confidence": "low"},
+      "tech": {"route": "纯视觉导航", "position": "领先一代", "note": "全向视觉,无需RTK基站,复用Mavic感知算法", "source_ids": [3]},
+      "biz": {"revenue": "未披露", "period": "", "growth_yoy": "n/a(首年)", "growth_pct": null,
+              "margin": "", "trend_note": "私营,无公开财务;渠道反馈首年出货超预期", "source_ids": [5], "confidence": "low"},
+      "history": [{"year": 2025, "event": "发布DJI Mow,切入割草机器人"}],
+      "momentum": "rising", "momentum_why": "品牌+感知技术复用,首年即拿下高个位数份额"
+    },
+    {
+      "name": "Mammotion", "ticker": "", "listed": "private", "hq": "中国",
+      "tier": "challenger", "one_liner": "RTK路线跟随者,主打大草坪/性价比",
+      "share": {"pct": 8, "period": "2025", "source_ids": [1], "confidence": "med"},
+      "share_history": [{"period": "2023", "pct": 4}, {"period": "2024", "pct": 6}],
+      "tech": {"route": "RTK差分定位", "position": "同代", "note": "RTK+视觉双模", "source_ids": [3]},
+      "biz": {"revenue": "约$1.5亿(估算)", "period": "2025", "growth_yoy": "+50%", "growth_pct": 50,
+              "margin": "", "trend_note": "众筹起家,北美大草坪细分领先", "source_ids": [5], "confidence": "low"},
+      "history": [{"year": 2022, "event": "Kickstarter众筹Luba系列破纪录"}],
+      "momentum": "rising", "momentum_why": "细分市场(>1英亩大草坪)卡位成功"
+    },
+    {
+      "name": "Gardena/博世系", "ticker": "", "listed": "subsidiary", "hq": "德国",
+      "tier": "niche", "one_liner": "欧洲DIY渠道的埋线存量玩家",
+      "share": {"pct": 11, "period": "2025", "source_ids": [2], "confidence": "med"},
+      "share_history": [{"period": "2023", "pct": 15}, {"period": "2024", "pct": 13}],
+      "tech": {"route": "埋线导航", "position": "落后", "note": "低价埋线为主,无埋线布局晚", "source_ids": [3]},
+      "biz": {"revenue": "未单独披露", "period": "", "growth_yoy": "约0%", "growth_pct": 0,
+              "margin": "", "trend_note": "欧洲DIY渠道存量生意", "source_ids": [2], "confidence": "low"},
+      "history": [{"year": 2012, "event": "Gardena推出Sileno系列"}],
+      "momentum": "declining", "momentum_why": "埋线存量被替换周期反噬"
+    },
+    {
+      "name": "Others", "ticker": "", "listed": "private", "hq": "",
+      "tier": "niche", "one_liner": "长尾:Worx/Positec、Eufy、Ecovacs等",
+      "share": {"pct": 24, "period": "2025", "source_ids": [1], "confidence": "low"},
+      "tech": {"route": "", "position": "", "note": "", "source_ids": []},
+      "biz": {"revenue": "", "period": "", "growth_yoy": "", "growth_pct": null,
+              "margin": "", "trend_note": "", "source_ids": [], "confidence": ""},
+      "history": [], "momentum": "holding", "momentum_why": ""
+    }
+  ],
+  "tech_routes": [
+    {"name": "埋线导航", "description": "沿预埋边界线随机/规划行走,安装需专业布线", "players": ["Husqvarna", "Gardena/博世系"],
+     "maturity": "legacy", "outlook": "存量替换期,新增需求几乎全部流向无埋线;5年内退居低端", "source_ids": [3]},
+    {"name": "RTK差分定位", "description": "厘米级卫星定位+基站,开箱即用,依赖天空视野", "players": ["九号公司", "Mammotion"],
+     "maturity": "mainstream", "outlook": "当前增量主流;树荫遮挡场景仍需视觉补盲,正演化为RTK+视觉融合", "source_ids": [3]},
+    {"name": "纯视觉导航", "description": "多摄像头SLAM,无需基站,成本曲线随算力下降", "players": ["大疆"],
+     "maturity": "emerging", "outlook": "若成本降至RTK以下且庭院鲁棒性验证,可能成为终局路线", "source_ids": [3, 5]}
+  ],
+  "timeline": [
+    {"year": 1995, "event": "Husqvarna Solar Mower问世", "why_it_matters": "品类诞生,埋线范式确立"},
+    {"year": 2013, "event": "欧洲埋线市场进入普及期", "why_it_matters": "Husqvarna/Gardena双寡头格局固化十年"},
+    {"year": 2021, "event": "九号Navimow发布", "why_it_matters": "无埋线范式开启,安装门槛消失,北美市场被打开"},
+    {"year": 2022, "event": "Mammotion等众筹玩家涌入", "why_it_matters": "RTK路线快速商品化,价格带下探"},
+    {"year": 2025, "event": "大疆入场", "why_it_matters": "纯视觉路线+顶级品牌,格局进入三路线混战"}
+  ],
+  "trends": [
+    {"trend": "无埋线化吃掉全部增量", "driver": "安装成本从$500+降为0,北美无布线习惯市场被激活",
+     "beneficiaries": ["九号公司", "Mammotion", "大疆"], "at_risk": ["Husqvarna", "Gardena/博世系"],
+     "horizon": "1-2y", "confidence": "high", "source_ids": [1, 3]},
+    {"trend": "RTK与纯视觉的路线决战", "driver": "视觉方案成本随算力下降,且解决RTK树荫盲区",
+     "beneficiaries": ["大疆"], "at_risk": ["Mammotion"],
+     "horizon": "3-5y", "confidence": "med", "source_ids": [3, 5]},
+    {"trend": "北美取代欧洲成为最大增量市场", "driver": "大草坪+高人力成本+无埋线习惯,渗透率<2%",
+     "beneficiaries": ["九号公司", "Mammotion"], "at_risk": [],
+     "horizon": "1-2y", "confidence": "high", "source_ids": [1]}
+  ],
+  "watch_items": [
+    "大疆Mow二代的定价是否下探至$1200以下(纯视觉成本曲线验证)",
+    "Husqvarna EPOS无埋线出货占比能否在2027前过50%(老龙头转身速度)",
+    "北美大型渠道(Home Depot/Lowe's)货架份额变化"
+  ],
+  "bottom_line": "格局判断(MOCK):埋线双寡头的十年稳态已被无埋线路线击穿,品类进入'老龙头失速、中国新玩家分食增量'的战国期。RTK是当前赢家但不是终局——纯视觉若在3年内验证成本与鲁棒性,大疆的感知栈复用优势将重演无人机剧本。12-36个月最可能的变化:Husqvarna跌出份额第一,九号登顶,长尾被三强挤出。",
+  "sources": [
+    {"id": 1, "label": "MockTracker: Global Robotic Mower Shipments 2025", "url": "https://example.com/tracker", "tier": "A", "date": "2026-03"},
+    {"id": 2, "label": "Husqvarna Group FY2025 Annual Report", "url": "https://example.com/husq", "tier": "A", "date": "2026-02"},
+    {"id": 3, "label": "MockMedia: 割草机器人导航路线深度对比", "url": "https://example.com/route", "tier": "B", "date": "2026-01"},
+    {"id": 4, "label": "九号公司2025年报", "url": "https://example.com/ninebot", "tier": "A", "date": "2026-04"},
+    {"id": 5, "label": "行业访谈/渠道反馈(自媒体)", "url": "https://example.com/blog", "tier": "C", "date": "2026-05"}
+  ]
+}

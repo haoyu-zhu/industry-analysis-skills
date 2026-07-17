@@ -1,0 +1,98 @@
+{
+  "product": "TWS耳机-中端-MOCK",
+  "_note": "引擎自测用占位数据，非真实结论。真实跑通走 §5 联网检索。",
+  "A_bom": {
+    "currency": "USD",
+    "modules": [
+      {"module": "主控SoC", "block_ref": "soc", "items": [
+        {"item": "蓝牙音频SoC", "cost": 4.0, "cost_evidence_id": "E1", "supplier_example": "恒玄/Airoha", "origin": "国产设计+台积电制造"}]},
+      {"module": "声学", "block_ref": "acoustics", "items": [
+        {"item": "MEMS麦克风x3", "cost": 2.0, "cost_evidence_id": "E2", "supplier_example": "歌尔/楼氏", "origin": "中/美"},
+        {"item": "扬声器单元x1对", "cost": 2.0, "cost_evidence_id": "E3", "supplier_example": "歌尔/瑞声", "origin": "中国"}]},
+      {"module": "电池", "block_ref": "battery", "items": [
+        {"item": "耳塞电芯x2+仓电芯", "cost": 3.0, "cost_evidence_id": "E4", "supplier_example": "ATL/亿纬/冠宇", "origin": "中国"}]},
+      {"module": "PCB/结构/电源", "block_ref": "pcb_structure", "items": [
+        {"item": "FPC/PCB/外壳/充电管理", "cost": 5.0, "cost_evidence_id": "E5", "supplier_example": "鹏鼎/长盈/圣邦", "origin": "中国"}]},
+      {"module": "组装", "block_ref": "assembly_odm", "items": [
+        {"item": "组装工时+品控", "cost": 2.5, "cost_evidence_id": "E6", "supplier_example": "立讯/歌尔/佳禾", "origin": "中国/越南"}]}
+    ],
+    "bom_total": {"value": 18.5, "evidence_id": "E1", "confidence": "中低"}
+  },
+  "B_chain": {
+    "chains": [
+      {"component": "主控SoC", "block_ref": "soc", "tiers": [
+        {"tier": "tier0", "role": "成品SoC", "companies": ["恒玄688608", "杰理(非上市)", "高通QCOM"]},
+        {"tier": "tier1", "role": "IP核/EDA", "companies": ["ARM", "Synopsys", "Cadence"]},
+        {"tier": "tier2", "role": "晶圆代工", "companies": ["台积电2330", "中芯688981"]}]},
+      {"component": "声学", "block_ref": "acoustics", "tiers": [
+        {"tier": "tier0", "role": "声学模组", "companies": ["歌尔002241", "瑞声02018.HK"]},
+        {"tier": "tier1", "role": "MEMS麦克风", "companies": ["楼氏KN", "歌尔自供"]},
+        {"tier": "tier2", "role": "磁材", "companies": ["中科三环000970", "金力永磁300748"]},
+        {"tier": "tier3", "role": "稀土", "companies": ["北方稀土600111"]}]}
+    ]
+  },
+  "C_profit_pool": {
+    "layers": [
+      {"layer": "原材料(锂/稀土)", "rep_company": "赣锋002460/北方稀土600111", "gross_margin_pct": 25, "margin_evidence_id": "E7", "value_per_unit": 1.0, "scope": "公司整体"},
+      {"layer": "关键材料(隔膜/磁材)", "rep_company": "恩捷002812/中科三环000970", "gross_margin_pct": 30, "margin_evidence_id": "E8", "value_per_unit": 2.0, "scope": "公司整体"},
+      {"layer": "核心元件(SoC/电芯/MEMS)", "rep_company": "恒玄688608/楼氏KN", "gross_margin_pct": 45, "margin_evidence_id": "E9", "value_per_unit": 8.0, "scope": "公司整体"},
+      {"layer": "声学/结构模组", "rep_company": "歌尔002241", "gross_margin_pct": 20, "margin_evidence_id": "E10", "value_per_unit": 6.0, "scope": "业务分部:智能声学"},
+      {"layer": "整机组装ODM", "rep_company": "立讯002475", "gross_margin_pct": 10, "margin_evidence_id": "E11", "value_per_unit": 5.0, "scope": "公司整体"},
+      {"layer": "品牌/渠道", "rep_company": "Apple/漫步者002351", "gross_margin_pct": 40, "margin_evidence_id": "E12", "value_per_unit": 80.0, "scope": "产品线"}
+    ],
+    "smile_curve_finding": "价值堆在品牌端(右)与核心元件(左);组装ODM 是微笑曲线底部。"
+  },
+  "D_power": {
+    "nodes": [
+      {"node": "晶圆代工-先进制程(台积电)", "block_ref": "soc/tier2", "scores": {"D1_集中度": {"score": 5}, "D2_技术壁垒": {"score": 5}, "D3_毛利": {"score": 5}, "D4_可替代性": {"score": 5}, "D5_产能弹性": {"score": 4}, "D6_地缘暴露": {"score": 5}}, "定性": "命门,但TWS多用成熟制程"},
+      {"node": "IP核/EDA(ARM/Synopsys)", "block_ref": "soc/tier1", "scores": {"D1_集中度": {"score": 5}, "D2_技术壁垒": {"score": 5}, "D3_毛利": {"score": 5}, "D4_可替代性": {"score": 5}, "D5_产能弹性": {"score": 3}, "D6_地缘暴露": {"score": 4}}, "定性": "高利润高话语权"},
+      {"node": "成熟制程代工(中芯)", "block_ref": "soc/tier2", "scores": {"D1_集中度": {"score": 4}, "D2_技术壁垒": {"score": 4}, "D3_毛利": {"score": 2}, "D4_可替代性": {"score": 4}, "D5_产能弹性": {"score": 3}, "D6_地缘暴露": {"score": 4}}, "定性": "薄利但卡脖,隐形咽喉"},
+      {"node": "整机组装ODM(立讯)", "block_ref": "assembly/tier1", "scores": {"D1_集中度": {"score": 3}, "D2_技术壁垒": {"score": 2}, "D3_毛利": {"score": 1}, "D4_可替代性": {"score": 2}, "D5_产能弹性": {"score": 4}, "D6_地缘暴露": {"score": 3}}, "定性": "规模薄利,红海"},
+      {"node": "品牌/生态(Apple)", "block_ref": "assembly/tier0", "scores": {"D1_集中度": {"score": 2}, "D2_技术壁垒": {"score": 5}, "D3_毛利": {"score": 5}, "D4_可替代性": {"score": 2}, "D5_产能弹性": {"score": 5}, "D6_地缘暴露": {"score": 2}}, "定性": "生态护城河"}
+    ]
+  },
+  "E_compare": {
+    "brands": ["Apple", "小米", "华为", "漫步者"],
+    "matrix": [
+      {"module": "主控SoC", "block_ref": "soc", "by_brand": {"Apple": {"supplier": "自研H2", "self_made": true}, "小米": {"supplier": "恒玄", "self_made": false}, "华为": {"supplier": "海思/恒玄", "self_made": "部分"}, "漫步者": {"supplier": "恒玄", "self_made": false}}},
+      {"module": "声学", "block_ref": "acoustics", "by_brand": {"Apple": {"supplier": "歌尔", "self_made": false}, "小米": {"supplier": "歌尔", "self_made": false}, "华为": {"supplier": "瑞声", "self_made": false}, "漫步者": {"supplier": "自研", "self_made": "部分"}}},
+      {"module": "组装ODM", "block_ref": "assembly_odm", "by_brand": {"Apple": {"supplier": "立讯", "self_made": false}, "小米": {"supplier": "立讯", "self_made": false}, "华为": {"supplier": "歌尔", "self_made": false}, "漫步者": {"supplier": "自有产能", "self_made": true}}}
+    ],
+    "margin_diff_explained": "Apple 自研SoC+生态拿走最高毛利;漫步者靠自研+自有产能压成本但缺生态溢价。"
+  },
+  "F_risk": {
+    "risks": [
+      {"node": "高端SoC/先进制程", "risk_type": "技术卡脖+地缘", "exposure": "高", "desc": "IP/EDA/先进制程受出口管制", "evidence_id": "E13"},
+      {"node": "整机组装", "risk_type": "关税地缘", "exposure": "高", "desc": "中美关税推动越南/印度迁厂", "evidence_id": "E14"}
+    ],
+    "localization_map": [
+      {"node": "蓝牙SoC(中低端)", "localization_pct": 80, "domestic_alt": ["杰理", "中科蓝讯", "恒玄"], "maturity": "已量产主导", "evidence_id": "E15"},
+      {"node": "高端MEMS麦克风", "localization_pct": 40, "domestic_alt": ["歌尔自供"], "maturity": "送样/追赶", "evidence_id": "E16"},
+      {"node": "IP核/EDA", "localization_pct": 5, "domestic_alt": ["国产EDA早期"], "maturity": "空白/早期", "evidence_id": "E17"}
+    ],
+    "procurement_strategy": [
+      {"node": "蓝牙SoC", "象限": "②/③", "play": "国产多供压价,锁高端产能"},
+      {"node": "高端SoC/制程", "象限": "①真命门", "play": "绑定+提前锁产能,布局国产替代"},
+      {"node": "组装ODM", "象限": "④红海", "play": "充分竞价+多地产能分散地缘风险"}
+    ]
+  },
+  "evidence": [
+    {"id": "E1", "claim": "中端TWS SoC单价", "value": 4.0, "unit": "USD", "source_type": "拆解实测", "source_ref": "TechInsights TWS teardown 2024", "lang": "英", "as_of": "2024", "confidence": "高", "scope": "单机"},
+    {"id": "E2", "claim": "MEMS麦克风x3成本", "value": 2.0, "unit": "USD", "source_type": "研报估算", "source_ref": "Counterpoint BOM analysis", "lang": "英", "as_of": "2024", "confidence": "中", "scope": "单机"},
+    {"id": "E3", "claim": "扬声器单元成本", "value": 2.0, "unit": "USD", "source_type": "研报估算", "source_ref": "天风证券 TWS拆解", "lang": "中", "as_of": "2024", "confidence": "中", "scope": "单机"},
+    {"id": "E4", "claim": "电池组成本", "value": 3.0, "unit": "USD", "source_type": "研报估算", "source_ref": "iFixit + Counterpoint", "lang": "英", "as_of": "2024", "confidence": "中", "scope": "单机"},
+    {"id": "E5", "claim": "PCB/结构/电源成本", "value": 5.0, "unit": "USD", "source_type": "研报估算", "source_ref": "Fomalhaut teardown", "lang": "英", "as_of": "2024", "confidence": "中", "scope": "单机"},
+    {"id": "E6", "claim": "组装工时", "value": 2.5, "unit": "USD", "source_type": "研报估算", "source_ref": "中信证券 消费电子代工", "lang": "中", "as_of": "2024", "confidence": "中", "scope": "单机"},
+    {"id": "E7", "claim": "锂/稀土上游毛利", "value": 25, "unit": "%", "source_type": "财报实数", "source_ref": "Ganfeng Lithium 2024 Annual Report", "lang": "英", "as_of": "2024", "confidence": "高", "scope": "公司整体"},
+    {"id": "E8", "claim": "隔膜/磁材毛利", "value": 30, "unit": "%", "source_type": "财报实数", "source_ref": "恩捷股份2024年报", "lang": "中", "as_of": "2024", "confidence": "高", "scope": "公司整体"},
+    {"id": "E9", "claim": "SoC/MEMS核心元件毛利", "value": 45, "unit": "%", "source_type": "财报实数", "source_ref": "Knowles 2024 10-K", "lang": "英", "as_of": "2024", "confidence": "高", "scope": "公司整体"},
+    {"id": "E10", "claim": "声学模组分部毛利", "value": 20, "unit": "%", "source_type": "财报实数", "source_ref": "Goertek 2024 Annual Report (acoustics segment)", "lang": "英", "as_of": "2024", "confidence": "高", "scope": "业务分部:智能声学"},
+    {"id": "E11", "claim": "ODM组装毛利", "value": 10, "unit": "%", "source_type": "财报实数", "source_ref": "Luxshare 2024 Annual Report", "lang": "英", "as_of": "2024", "confidence": "高", "scope": "公司整体"},
+    {"id": "E12", "claim": "品牌产品线毛利", "value": 40, "unit": "%", "source_type": "研报估算", "source_ref": "Counterpoint margin estimate", "lang": "英", "as_of": "2024", "confidence": "中", "scope": "产品线"},
+    {"id": "E13", "claim": "先进制程/EDA出口管制", "value": null, "unit": "", "source_type": "财报实数", "source_ref": "US BIS Entity List / EAR", "lang": "英", "as_of": "2024", "confidence": "高", "scope": "行业"},
+    {"id": "E14", "claim": "中美关税推动迁厂", "value": 30, "unit": "%", "source_type": "研报估算", "source_ref": "Reuters tariff coverage 2025", "lang": "英", "as_of": "2025", "confidence": "中", "scope": "行业"},
+    {"id": "E15", "claim": "中低端蓝牙SoC国产化率", "value": 80, "unit": "%", "source_type": "研报估算", "source_ref": "CINNO/潮电智库", "lang": "中", "as_of": "2024", "confidence": "中", "scope": "行业"},
+    {"id": "E16", "claim": "高端MEMS麦克风国产化率", "value": 40, "unit": "%", "source_type": "研报估算", "source_ref": "Yole MEMS report", "lang": "英", "as_of": "2024", "confidence": "中", "scope": "行业"},
+    {"id": "E17", "claim": "国产EDA份额", "value": 5, "unit": "%", "source_type": "研报估算", "source_ref": "SemiAnalysis / 中金EDA", "lang": "英", "as_of": "2024", "confidence": "中", "scope": "行业"}
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "_doc": "F 类 风险 & 国产替代 & 采购策略。把 D 类的卡脖子节点转成可执行的风险地图 + 国产替代地图 + 每节点采购打法。",
+  "product": "TWS耳机(示例)",
+  "risks": [
+    {"node": "高端SoC/先进制程", "risk_type": "技术卡脖+地缘", "exposure": "高", "desc": "IP/EDA/先进制程受管制", "evidence_id": "E#"},
+    {"node": "整机组装", "risk_type": "关税地缘", "exposure": "高", "desc": "中美关税推动越南/印度迁厂", "evidence_id": "E#"}
+  ],
+  "localization_map": [
+    {"node": "蓝牙SoC(中低端)", "localization_pct": 0, "domestic_alt": ["杰理", "中科蓝讯", "恒玄"], "maturity": "已量产主导", "evidence_id": "E#"},
+    {"node": "高端MEMS麦克风", "localization_pct": 0, "domestic_alt": ["歌尔自供"], "maturity": "送样/追赶", "evidence_id": "E#"},
+    {"node": "IP核/EDA", "localization_pct": 0, "domestic_alt": ["国产EDA早期"], "maturity": "空白/早期", "evidence_id": "E#"}
+  ],
+  "procurement_strategy": [
+    {"node": "蓝牙SoC", "象限": "③隐形咽喉/②", "play": "可压价(国产多供)但锁高端产能", "rationale": ""},
+    {"node": "高端SoC/制程", "象限": "①真命门", "play": "绑定关系+提前锁产能,布局国产替代", "rationale": ""},
+    {"node": "组装ODM", "象限": "④红海", "play": "充分竞价+多地产能分散地缘风险", "rationale": ""}
+  ],
+  "_doc2": "play 的取值参考:可压价 / 必须双供 / 锁产能绑定 / 寻国产替代。象限来自 D 类。"
+}

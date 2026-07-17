@@ -1,0 +1,32 @@
+{
+  "_doc": "D 类 话语权 & 卡脖子。每个节点按 reference/power_rubric.md 的 6 维打分,代码合成两指数 + 投 2×2。",
+  "product": "TWS耳机(示例)",
+  "nodes": [
+    {
+      "node": "晶圆代工-先进制程(台积电)",
+      "block_ref": "soc/tier2",
+      "scores": {
+        "D1_集中度": {"score": 5, "依据": "先进制程仅台积电/三星", "evidence_id": "E#"},
+        "D2_技术壁垒": {"score": 5, "依据": "EUV+工艺know-how", "evidence_id": "E#"},
+        "D3_毛利": {"score": 5, "依据": "毛利>50%", "evidence_id": "E#"},
+        "D4_可替代性": {"score": 5, "依据": "近乎不可替代", "evidence_id": "E#"},
+        "D5_产能弹性": {"score": 4, "依据": "产能紧、需排产", "evidence_id": "E#"},
+        "D6_地缘暴露": {"score": 5, "依据": "地理集中台湾+管制", "evidence_id": "E#"}
+      },
+      "利润话语权": 0,
+      "卡脖子度": 0,
+      "综合话语权": 0,
+      "象限": "①真·命门",
+      "定性": "一句话"
+    },
+    {
+      "node": "示例-成熟制程代工/某IP(隐形咽喉候选)",
+      "block_ref": "soc/tier1或tier2",
+      "scores": {"D1_集中度": {"score": 4}, "D2_技术壁垒": {"score": 4}, "D3_毛利": {"score": 2}, "D4_可替代性": {"score": 4}, "D5_产能弹性": {"score": 3}, "D6_地缘暴露": {"score": 4}},
+      "利润话语权": 0, "卡脖子度": 0, "综合话语权": 0,
+      "象限": "③隐形咽喉",
+      "定性": "薄利但卡脖,F类给锁定/扶持二供策略"
+    }
+  ],
+  "_doc2": "象限/指数由 lib/compute.py 按 rubric 权重算,LLM 只填 6 维 score+依据+evidence_id。"
+}

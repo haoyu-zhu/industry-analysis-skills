@@ -1,0 +1,22 @@
+{
+  "_doc": "C 类 利润池。每一层(从原材料到品牌)的代表毛利率,优先财报实数(走联动管线),每个毛利挂 evidence_id。代码出微笑曲线 + 价值量 Sankey + 价值捕获率。",
+  "product": "TWS耳机(示例)",
+  "layers": [
+    {
+      "layer": "原材料(锂/稀土/铜)",
+      "rep_company": "赣锋002460 / 北方稀土600111",
+      "gross_margin_pct": 0,
+      "margin_evidence_id": "E#",
+      "scope": "公司整体",
+      "value_per_unit": 0,
+      "note": "周期波动大"
+    },
+    {"layer": "关键材料(隔膜/磁材/振膜)", "rep_company": "恩捷002812/中科三环000970", "gross_margin_pct": 0, "margin_evidence_id": "E#", "scope": "", "value_per_unit": 0, "note": ""},
+    {"layer": "核心元件(SoC/电芯/MEMS)", "rep_company": "恒玄688608/冠宇688772/楼氏KN", "gross_margin_pct": 0, "margin_evidence_id": "E#", "scope": "公司整体或分部", "value_per_unit": 0, "note": "高端SoC毛利高"},
+    {"layer": "声学/结构模组", "rep_company": "歌尔002241/瑞声02018.HK", "gross_margin_pct": 0, "margin_evidence_id": "E#", "scope": "业务分部:智能声学", "value_per_unit": 0, "note": "取分部"},
+    {"layer": "整机组装ODM", "rep_company": "立讯002475", "gross_margin_pct": 0, "margin_evidence_id": "E#", "scope": "公司整体", "value_per_unit": 0, "note": "微笑曲线底部"},
+    {"layer": "品牌/渠道", "rep_company": "漫步者002351/安克300866/Apple", "gross_margin_pct": 0, "margin_evidence_id": "E#", "scope": "", "value_per_unit": 0, "note": "微笑曲线右端"}
+  ],
+  "smile_curve_finding": "用一句话总结:价值堆在哪两端、谁是底部。",
+  "_checks": "各层 value_per_unit 累加方向应与零售价自洽;代码做价值量勾稽。"
+}

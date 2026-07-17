@@ -1,0 +1,24 @@
+{
+  "_doc": "E 类 横向对比。同品类多厂商的供应商矩阵 + 自研率 + 行业公共供应商。代码出矩阵热力图。供应商关系优先取招股书/年报披露。",
+  "product_category": "TWS耳机",
+  "brands": ["Apple", "小米", "华为", "漫步者"],
+  "matrix": [
+    {
+      "module": "主控SoC",
+      "block_ref": "soc",
+      "by_brand": {
+        "Apple": {"supplier": "自研H2", "self_made": true, "evidence_id": "E#"},
+        "小米": {"supplier": "恒玄/高通", "self_made": false, "evidence_id": "E#"},
+        "华为": {"supplier": "海思/恒玄", "self_made": "部分", "evidence_id": "E#"},
+        "漫步者": {"supplier": "恒玄/络达", "self_made": false, "evidence_id": "E#"}
+      }
+    },
+    {"module": "声学", "block_ref": "acoustics", "by_brand": {"Apple": {"supplier": "歌尔/瑞声", "self_made": false}, "小米": {"supplier": "", "self_made": false}, "华为": {"supplier": "", "self_made": false}, "漫步者": {"supplier": "自研+外采", "self_made": "部分"}}},
+    {"module": "组装ODM", "block_ref": "assembly_odm", "by_brand": {"Apple": {"supplier": "立讯/歌尔", "self_made": false}, "小米": {"supplier": "", "self_made": false}, "华为": {"supplier": "", "self_made": false}, "漫步者": {"supplier": "自有产能", "self_made": true}}}
+  ],
+  "self_research_rate": {"Apple": 0, "小米": 0, "华为": 0, "漫步者": 0, "_doc": "自研模块占BOM成本比,代码算"},
+  "common_suppliers": [
+    {"supplier": "歌尔/立讯", "used_by": ["Apple", "..."], "industry_power_note": "全行业依赖→系统性风险+行业级话语权"}
+  ],
+  "margin_diff_explained": "用供应链选择解释各厂毛利差异(如自研SoC的Apple vs 外采品牌)。"
+}

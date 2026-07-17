@@ -1,0 +1,49 @@
+block: soc
+name_cn: 蓝牙音频主控 SoC
+适用下游: [TWS耳机, 智能音箱, 可穿戴, 部分IoT]
+说明: TWS 的大脑——蓝牙基带+音频DSP+电源管理,常单芯片集成。BOM 占比中高,差异化关键件。
+
+层级:
+  - tier: tier0
+    role: 成品 SoC(设计/品牌方,fabless 为主)
+    代表公司:
+      - {name: 杰理科技 Jieli, code: 非上市, 备注: 国产入门/中低端出货王}
+      - {name: 中科蓝讯 Bluetrum, code: 688332, 备注: 国产中低端}
+      - {name: 恒玄科技 BES, code: 688608, 备注: 国产中高端,安卓旗舰主力}
+      - {name: 炬芯科技 Actions, code: 688049, 备注: 国产中端}
+      - {name: 络达 Airoha, code: 2454.TW, 备注: 联发科子公司,中高端}
+      - {name: Qualcomm 高通, code: QCOM, 备注: CSR系列,安卓高端}
+      - {name: Apple 自研 H1/H2, code: AAPL, 备注: 仅自用,不外卖}
+    话语权: 高
+    国产化: 中高——中低端国产已主导,高端(高通/苹果自研)仍卡
+    取数指引: 恒玄688608/中科蓝讯688332 年报整体毛利率即近似芯片毛利(纯芯片公司);高通取分部 QCT
+  - tier: tier1
+    role: IP 核 / EDA(芯片设计依赖)
+    代表公司:
+      - {name: ARM, code: ARM, 备注: CPU架构授权,卡脖子}
+      - {name: Synopsys, code: SNPS, 备注: EDA+接口IP}
+      - {name: Cadence, code: CDNS, 备注: EDA}
+    话语权: 高
+    国产化: 低——EDA/高端IP 是产业链最硬卡点
+    取数指引: ARM/SNPS/CDNS 年报整体毛利率(普遍极高,印证高话语权)
+  - tier: tier2
+    role: 晶圆代工(制造)
+    代表公司:
+      - {name: 台积电 TSMC, code: 2330.TW, 备注: 先进制程,卡脖子}
+      - {name: 中芯国际 SMIC, code: 688981, 备注: 成熟制程国产主力}
+    话语权: 高
+    国产化: 中——成熟制程(TWS SoC 多用)国产可承接;先进制程仍卡
+    取数指引: 台积电2330/中芯688981 年报毛利率
+  - tier: tier3
+    role: 硅片 / 光刻设备(再上游)
+    代表公司:
+      - {name: ASML, code: ASML, 备注: EUV独家,但TWS用不到先进制程}
+      - {name: 信越/SUMCO 硅片, code: 非展开, 备注: 日系主导}
+    话语权: 高
+    国产化: 低(但对 TWS 这类成熟制程影响有限)
+    取数指引: 视需要,TWS 场景一般不下钻到此层
+
+话语权热点: [tier1 IP/EDA, tier2 先进制程代工, tier0 高端SoC]
+国产化总评: 中低端 SoC 国产已主导(成本话语权弱、出货大);真正卡脖子在 IP核/EDA 与高端制程——典型"低利润高话语权"隐形咽喉候选
+价值量note: 单机 SoC 价值量随功能(ANC/AI/空间音频)上移而升;入门段被国产打到 $1–3
+技术路线note: AI 端侧推理上耳 → 算力需求升 → 可能拉高 SoC 价值量与高端集中度

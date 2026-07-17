@@ -1,0 +1,40 @@
+{
+  "_doc": "A 类 BOM 拆解(PM视角)。产品→功能模块→物料→成本→占比,并挂【终端售价 retail_price】+【成本结构 cost_structure：售价拆到 BOM/制造/研发软件/品牌营销/渠道/利润】。回答'我这台卖X元,料花了多少、占售价几成、剩下的钱谁拿走'。成本优先取拆解实测/研报估算,每个数挂 evidence_id。",
+  "product": "TWS耳机(示例)",
+  "variant": "中端 $80-150",
+  "currency": "USD",
+  "retail_price": {"value": 0, "currency_local": "", "evidence_id": "E#", "note": "终端零售价(含税建议零售价)"},
+  "cost_structure": {
+    "_doc": "把终端售价拆成几块(PM/财务视角,非上市公司毛利)。BOM来自本表,其余为行业估算,单独标置信。之和=售价。",
+    "buckets": [
+      {"name": "BOM(物料)", "value": 0, "pct_of_price": 0, "evidence_id": "E#"},
+      {"name": "制造/组装/测试", "value": 0, "pct_of_price": 0, "evidence_id": "E#"},
+      {"name": "研发摊销+软件/生态", "value": 0, "pct_of_price": 0, "evidence_id": "E#"},
+      {"name": "品牌/营销", "value": 0, "pct_of_price": 0, "evidence_id": "E#"},
+      {"name": "渠道/零售分成", "value": 0, "pct_of_price": 0, "evidence_id": "E#"},
+      {"name": "品牌方毛利", "value": 0, "pct_of_price": 0, "evidence_id": "E#"}
+    ]
+  },
+  "modules": [
+    {
+      "module": "主控 SoC",
+      "block_ref": "soc",
+      "items": [
+        {"item": "蓝牙音频SoC", "cost": 0, "cost_evidence_id": "E#", "bom_share_pct": 0, "supplier_example": "恒玄/Airoha", "origin": "国产/海外设计+台积电制造"}
+      ]
+    },
+    {
+      "module": "声学",
+      "block_ref": "acoustics",
+      "items": [
+        {"item": "MEMS麦克风x2-4", "cost": 0, "cost_evidence_id": "E#", "bom_share_pct": 0, "supplier_example": "歌尔/楼氏", "origin": ""},
+        {"item": "扬声器单元x1对", "cost": 0, "cost_evidence_id": "E#", "bom_share_pct": 0, "supplier_example": "歌尔/瑞声", "origin": ""}
+      ]
+    },
+    {"module": "电池", "block_ref": "battery", "items": [{"item": "耳塞电芯x2+仓电芯", "cost": 0, "cost_evidence_id": "E#", "bom_share_pct": 0, "supplier_example": "ATL/亿纬/冠宇", "origin": ""}]},
+    {"module": "PCB/结构/电源", "block_ref": "pcb_structure", "items": [{"item": "FPC/PCB/外壳/充电管理", "cost": 0, "cost_evidence_id": "E#", "bom_share_pct": 0, "supplier_example": "鹏鼎/长盈/圣邦", "origin": ""}]},
+    {"module": "组装", "block_ref": "assembly_odm", "items": [{"item": "组装工时+品控", "cost": 0, "cost_evidence_id": "E#", "bom_share_pct": 0, "supplier_example": "立讯/歌尔/佳禾", "origin": "中国/越南"}]}
+  ],
+  "bom_total": {"value": 0, "evidence_id": "E#", "confidence": "中低"},
+  "_checks": "modules 各 cost 之和应 ≈ bom_total;bom_share_pct 之和应 ≈ 100。代码做勾稽。"
+}

@@ -1,0 +1,149 @@
+{
+  "product": "TWS耳机-中端",
+  "_note": "P1 真实数据(2024)。数字均挂 evidence_id，证据见 evidence[]；中英双语、英文源占多数。横向对比E 本轮略。",
+  "A_bom": {
+    "currency": "USD",
+    "modules": [
+      {"module": "主控SoC", "block_ref": "soc", "items": [
+        {"item": "蓝牙音频SoC", "cost": 4.5, "cost_evidence_id": "E1", "supplier_example": "恒玄/Airoha/高通", "origin": "国产中低端主导;高端高通/苹果自研+台积电制造"}]},
+      {"module": "声学", "block_ref": "acoustics", "items": [
+        {"item": "MEMS麦克风x3(ANC)", "cost": 2.0, "cost_evidence_id": "E2", "supplier_example": "歌尔/楼氏/英飞凌", "origin": "中/美/欧"},
+        {"item": "扬声器单元x1对", "cost": 2.0, "cost_evidence_id": "E3", "supplier_example": "歌尔/瑞声", "origin": "中国"}]},
+      {"module": "电池", "block_ref": "battery", "items": [
+        {"item": "耳塞电芯x2+仓电芯", "cost": 3.0, "cost_evidence_id": "E4", "supplier_example": "ATL/珠海冠宇/亿纬", "origin": "中国"}]},
+      {"module": "PCB/结构/电源", "block_ref": "pcb_structure", "items": [
+        {"item": "FPC/PCB/外壳/充电管理", "cost": 6.0, "cost_evidence_id": "E5", "supplier_example": "鹏鼎/长盈/圣邦", "origin": "中国"}]},
+      {"module": "组装", "block_ref": "assembly_odm", "items": [
+        {"item": "组装工时+品控", "cost": 3.0, "cost_evidence_id": "E6", "supplier_example": "立讯/歌尔/佳禾", "origin": "中国/越南"}]}
+    ],
+    "bom_total": {"value": 20.5, "evidence_id": "E1", "confidence": "中"}
+  },
+  "B_chain": {
+    "_note": "B 只画层级结构+每层角色,不出现公司;公司见 supplier_profiles(横向对比阶段)。",
+    "chains": [
+      {"component": "主控SoC", "block_ref": "soc", "tiers": [
+        {"tier": "tier0", "role": "成品SoC", "desc": "蓝牙基带+音频DSP+电源,fabless设计"},
+        {"tier": "tier1", "role": "IP核/EDA", "desc": "CPU架构授权+设计工具"},
+        {"tier": "tier2", "role": "晶圆代工", "desc": "制造,TWS多用成熟制程"}]},
+      {"component": "声学", "block_ref": "acoustics", "tiers": [
+        {"tier": "tier0", "role": "声学模组/整机", "desc": "收发声组装/SiP"},
+        {"tier": "tier1", "role": "MEMS麦克风/扬声器单元", "desc": "收音芯片+发声单元"},
+        {"tier": "tier2", "role": "磁材/振膜", "desc": "磁路与振膜料"},
+        {"tier": "tier3", "role": "稀土原材料", "desc": "钕镨等战略资源"}]},
+      {"component": "电池", "block_ref": "battery", "tiers": [
+        {"tier": "tier1", "role": "微型电芯", "desc": "聚合物/扣式微型电芯"},
+        {"tier": "tier2", "role": "四大材料", "desc": "正极/负极/隔膜/电解液"},
+        {"tier": "tier3", "role": "锂资源", "desc": "碳酸锂/锂矿"}]}
+    ]
+  },
+  "C_profit_pool": {
+    "layers": [
+      {"layer": "原材料(锂/稀土)", "rep_company": "赣锋002460", "gross_margin_pct": 8, "margin_evidence_id": "E7", "value_per_unit": 1.5, "scope": "公司整体", "note": "2024锂价暴跌65.6%,周期底部,赣锋全年净亏"},
+      {"layer": "关键材料(隔膜/磁材)", "rep_company": "恩捷002812/中科三环000970", "gross_margin_pct": 18, "margin_evidence_id": "E8", "value_per_unit": 2.5, "scope": "公司整体", "note": "估算,材料价周期下行承压"},
+      {"layer": "核心元件(SoC/电芯/MEMS)", "rep_company": "恒玄688608/珠海冠宇/楼氏KN", "gross_margin_pct": 34.7, "margin_evidence_id": "E9", "value_per_unit": 9.0, "scope": "公司整体", "note": "恒玄SoC34.7%;电芯冠宇25.7%;MEMS楼氏43.9%(2024底剥离消费)"},
+      {"layer": "声学/结构模组(代工)", "rep_company": "歌尔002241", "gross_margin_pct": 13.6, "margin_evidence_id": "E10", "value_per_unit": 7.0, "scope": "业务分部:智能声学整机(Q2)", "note": "微笑曲线底部之一"},
+      {"layer": "整机组装ODM", "rep_company": "立讯002475", "gross_margin_pct": 10.5, "margin_evidence_id": "E11", "value_per_unit": 5.0, "scope": "消费电子(H1)", "note": "薄利,微笑曲线最底"},
+      {"layer": "品牌/渠道", "rep_company": "Apple/漫步者002351", "gross_margin_pct": 37.2, "margin_evidence_id": "E12", "value_per_unit": 75.0, "scope": "Apple产品线FY24", "note": "AirPods 估计高于产品线均值;品牌捕获最大价值"}
+    ],
+    "smile_curve_finding": "利润与价值双双堆在品牌端(右);声学13.6%/组装10.5%代工是微笑曲线底部;核心SoC毛利34.7%是上游利润高地;2024锂材料因周期跌至谷底。"
+  },
+  "D_power": {
+    "nodes": [
+      {"node": "IP核/EDA(ARM/Synopsys)", "block_ref": "soc/tier1", "scores": {"D1_集中度": {"score": 5, "依据": "ARM架构+EDA三巨头垄断", "evidence_id": "E17"}, "D2_技术壁垒": {"score": 5}, "D3_毛利": {"score": 5}, "D4_可替代性": {"score": 5}, "D5_产能弹性": {"score": 3}, "D6_地缘暴露": {"score": 4, "evidence_id": "E17"}}, "定性": "高利润高话语权,国产化近空白"},
+      {"node": "晶圆代工-先进制程(台积电)", "block_ref": "soc/tier2", "scores": {"D1_集中度": {"score": 5}, "D2_技术壁垒": {"score": 5}, "D3_毛利": {"score": 5}, "D4_可替代性": {"score": 5}, "D5_产能弹性": {"score": 4}, "D6_地缘暴露": {"score": 5}}, "定性": "命门;Apple自研SoC经此流片(TWS国产SoC多用成熟制程)"},
+      {"node": "蓝牙音频SoC(恒玄/Airoha/高通)", "block_ref": "soc/tier0", "scores": {"D1_集中度": {"score": 3, "依据": "市场$14.8亿,高通/Airoha/恒玄/中科蓝讯/杰理多强", "evidence_id": "E13"}, "D2_技术壁垒": {"score": 4}, "D3_毛利": {"score": 4, "依据": "恒玄毛利34.7%", "evidence_id": "E9"}, "D4_可替代性": {"score": 3}, "D5_产能弹性": {"score": 3}, "D6_地缘暴露": {"score": 3}}, "定性": "中端国产强、利润高;高端仍依赖高通/自研"},
+      {"node": "声学/结构组装代工(歌尔/立讯)", "block_ref": "acoustics/tier0", "scores": {"D1_集中度": {"score": 4, "依据": "AirPods承制高度集中歌尔/立讯", "evidence_id": "E10"}, "D2_技术壁垒": {"score": 3}, "D3_毛利": {"score": 2, "依据": "声学整机毛利仅13.6%", "evidence_id": "E10"}, "D4_可替代性": {"score": 4, "依据": "认证+良率深度绑定,难替换"}, "D5_产能弹性": {"score": 3}, "D6_地缘暴露": {"score": 3}}, "定性": "★隐形咽喉:薄利但品牌深度依赖,正是'利润不及整机却至关重要'"},
+      {"node": "整机组装ODM(立讯/富士康)", "block_ref": "assembly_odm/tier1", "scores": {"D1_集中度": {"score": 3}, "D2_技术壁垒": {"score": 2}, "D3_毛利": {"score": 1, "依据": "立讯消费电子毛利10.5%", "evidence_id": "E11"}, "D4_可替代性": {"score": 2}, "D5_产能弹性": {"score": 4}, "D6_地缘暴露": {"score": 3, "evidence_id": "E16"}}, "定性": "规模薄利,EMS可竞价,红海"},
+      {"node": "品牌/生态(Apple)", "block_ref": "assembly_odm/tier0", "scores": {"D1_集中度": {"score": 2}, "D2_技术壁垒": {"score": 5, "依据": "自研SoC+生态"}, "D3_毛利": {"score": 5, "依据": "Apple产品线37.2%,AirPods更高", "evidence_id": "E12"}, "D4_可替代性": {"score": 2}, "D5_产能弹性": {"score": 5}, "D6_地缘暴露": {"score": 2}}, "定性": "生态护城河,捕获最大价值"},
+      {"node": "稀土/磁材(北方稀土/中科三环)", "block_ref": "acoustics/tier3", "scores": {"D1_集中度": {"score": 4}, "D2_技术壁垒": {"score": 3}, "D3_毛利": {"score": 2}, "D4_可替代性": {"score": 3}, "D5_产能弹性": {"score": 3}, "D6_地缘暴露": {"score": 5, "依据": "中国主导全球稀土,出口管制杠杆"}}, "定性": "★隐形咽喉:薄利但战略卡脖,中国反向握出口话语权"}
+    ]
+  },
+  "supplier_profiles": {
+    "_doc": "产业链厂商能力图谱(横向对比阶段给):每层谁在做、特长是什么、行业地位。给硬件PM做采购/供应链决策,非投资标的。",
+    "nodes": [
+      {"node": "蓝牙音频SoC", "tier": "tier0", "block_ref": "soc", "role": "耳机大脑(蓝牙基带+音频DSP+电源)", "companies": [
+        {"name": "恒玄科技 BES", "code": "688608", "主营": "蓝牙音频+智能可穿戴SoC", "特长": "国产中高端旗舰主力,ANC/空间音频/多设备无缝连接集成度高,深度绑定安卓头部品牌", "地位": "国产中高端龙头(2024营收32.6亿+50%,综合毛利34.7%)", "适配": "中高端TWS首选国产SoC", "evidence_id": "E9"},
+        {"name": "杰理科技 Jieli", "code": "非上市", "主营": "蓝牙音频SoC", "特长": "极致成本+海量出货,白牌/中低端方案王者", "地位": "全球蓝牙音频芯片出货量第一梯队", "适配": "入门/白牌TWS"},
+        {"name": "中科蓝讯 Bluetrum", "code": "688332", "主营": "蓝牙音频SoC", "特长": "低功耗中低端,极致性价比", "地位": "国产中低端主力", "适配": "入门-中端"},
+        {"name": "炬芯科技 Actions", "code": "688049", "主营": "音频SoC", "特长": "中端音频+低延迟,主打智能音频", "地位": "国产中端", "适配": "中端TWS/音箱"},
+        {"name": "络达 Airoha", "code": "2454.TW", "主营": "无线通信/音频SoC(联发科子公司)", "特长": "高通之外的高端安卓方案,功耗与音质均衡", "地位": "中高端国际方案", "适配": "中高端安卓TWS"},
+        {"name": "高通 Qualcomm", "code": "QCOM", "主营": "移动SoC/连接芯片", "特长": "CSR系列+aptX无损音频+骁龙生态绑定", "地位": "安卓高端音频标杆", "适配": "安卓旗舰TWS"},
+        {"name": "苹果自研 H1/H2", "code": "AAPL", "主营": "自研芯片(仅自用)", "特长": "软硬一体,空间音频+超低延迟+生态协同", "地位": "AirPods体验护城河", "适配": "仅Apple", "evidence_id": "E12"}
+      ]},
+      {"node": "IP核/EDA", "tier": "tier1", "block_ref": "soc", "role": "芯片设计的上游卡脖子(架构授权+设计工具)", "companies": [
+        {"name": "ARM", "code": "ARM", "主营": "处理器架构授权", "特长": "CPU指令集生态垄断,几乎所有蓝牙SoC内核来源", "地位": "移动IP绝对主导", "适配": "所有蓝牙SoC内核", "evidence_id": "E17"},
+        {"name": "Synopsys", "code": "SNPS", "主营": "EDA工具+接口IP", "特长": "设计自动化+IP双强,SoC流程必备", "地位": "EDA三巨头之一", "适配": "SoC设计必需"},
+        {"name": "Cadence", "code": "CDNS", "主营": "EDA工具", "特长": "模拟/定制设计与仿真见长", "地位": "EDA三巨头之一", "适配": "SoC设计必需"}
+      ]},
+      {"node": "晶圆代工", "tier": "tier2", "block_ref": "soc", "role": "芯片制造", "companies": [
+        {"name": "台积电 TSMC", "code": "2330.TW", "主营": "晶圆代工", "特长": "先进制程绝对领先,良率与产能护城河", "地位": "全球代工霸主", "适配": "高端/苹果自研SoC流片(国产TWS SoC多用成熟制程)"},
+        {"name": "中芯国际 SMIC", "code": "688981", "主营": "晶圆代工", "特长": "成熟制程国产主力,产能爬坡快", "地位": "中国大陆代工龙头", "适配": "国产蓝牙SoC成熟制程承接"}
+      ]},
+      {"node": "MEMS麦克风 / 声学元件", "tier": "tier1", "block_ref": "acoustics", "role": "收音芯片 + 发声单元", "companies": [
+        {"name": "楼氏 Knowles", "code": "KN", "主营": "声学元件(MEMS麦克风/电容)", "特长": "高端MEMS麦克风声学精度顶级(信噪比/一致性)", "地位": "曾为高端麦克风全球龙头,2024年底剥离消费麦克风转向高端/工业/医疗", "适配": "高端ANC麦克风(供给收敛风险)", "evidence_id": "E14"},
+        {"name": "歌尔股份(自供MEMS)", "code": "002241", "主营": "声学+整机ODM", "特长": "声学整机+MEMS自供一体化,成本与系统协同强", "地位": "全球声学制造龙头", "适配": "主力声学供应+部分自供麦克风", "evidence_id": "E10"},
+        {"name": "瑞声科技 AAC", "code": "02018.HK", "主营": "声学/光学/精密结构", "特长": "微型扬声器与声学结构,材料工艺积累深", "地位": "声学第二极", "适配": "扬声器单元/声学结构"},
+        {"name": "英飞凌 Infineon", "code": "IFX.DE", "主营": "功率/传感/MEMS", "特长": "高信噪比MEMS麦克风,汽车级可靠性", "地位": "欧系MEMS麦克风主供之一", "适配": "楼氏退出后高端麦克风替补"}
+      ]},
+      {"node": "微型电芯", "tier": "tier1", "block_ref": "battery", "role": "耳塞/充电仓电池", "companies": [
+        {"name": "ATL 新能源科技", "code": "非上市", "主营": "消费类锂电池", "特长": "消费电池(含微型)能量密度与安全行业标杆", "地位": "消费锂电全球龙头", "适配": "高端TWS电芯"},
+        {"name": "珠海冠宇", "code": "688772", "主营": "消费类锂电池", "特长": "聚合物软包+微型电芯,客户覆盖广", "地位": "消费电池主力(2024消费类毛利25.7%)", "适配": "TWS耳塞/仓电芯", "evidence_id": "E9c"},
+        {"name": "亿纬锂能", "code": "300014", "主营": "锂电池(消费+动力)", "特长": "扣式/圆柱微型电芯,产品线全", "地位": "国产电池综合厂", "适配": "仓/耳塞电芯"}
+      ]},
+      {"node": "磁材 / 稀土", "tier": "tier2-3", "block_ref": "acoustics", "role": "扬声器磁路 + 上游稀土", "companies": [
+        {"name": "中科三环", "code": "000970", "主营": "钕铁硼磁材", "特长": "高性能烧结磁体,工艺成熟", "地位": "磁材国产龙头", "适配": "扬声器磁路"},
+        {"name": "金力永磁", "code": "300748", "主营": "钕铁硼磁材", "特长": "晶界渗透高牌号磁体,绿能客户强", "地位": "磁材龙头", "适配": "扬声器磁路"},
+        {"name": "北方稀土", "code": "600111", "主营": "稀土冶炼分离(上游)", "特长": "轻稀土资源+国家管控配额", "地位": "全球稀土供给主导", "适配": "磁材原料(中国反向握出口话语权)"}
+      ]},
+      {"node": "整机组装 ODM", "tier": "tier0/1", "block_ref": "assembly_odm", "role": "整机组装+品控", "companies": [
+        {"name": "立讯精密", "code": "002475", "主营": "消费电子精密制造", "特长": "AirPods核心承制,垂直整合+高度自动化", "地位": "苹果产业链核心ODM(消费电子毛利10.5%)", "适配": "高端TWS整机组装", "evidence_id": "E11"},
+        {"name": "歌尔股份", "code": "002241", "主营": "声学+整机ODM", "特长": "声学+组装一体,系统协同省成本", "地位": "AirPods承制双雄之一", "适配": "整机组装(声学协同)", "evidence_id": "E10"},
+        {"name": "富士康/鸿海", "code": "2317.TW", "主营": "EMS代工", "特长": "规模+全球产能调度", "地位": "全球EMS龙头", "适配": "部分品牌TWS组装"},
+        {"name": "佳禾智能", "code": "300793", "主营": "耳机ODM", "特长": "耳机专业ODM,中端品牌承制", "地位": "耳机ODM专业户", "适配": "中端品牌TWS"}
+      ]}
+    ]
+  },
+  "F_risk": {
+    "risks": [
+      {"node": "高端SoC/先进制程/EDA", "risk_type": "技术卡脖+地缘", "exposure": "高", "desc": "IP核/EDA/先进制程受美出口管制(EAR/实体清单),高端SoC路径受制", "evidence_id": "E17"},
+      {"node": "整机组装", "risk_type": "关税地缘", "exposure": "高", "desc": "中美关税(2025约30%)推动歌尔/立讯向越南迁厂", "evidence_id": "E16"},
+      {"node": "MEMS麦克风", "risk_type": "供应收敛", "exposure": "中", "desc": "楼氏2024底剥离消费麦克风,高端供给向歌尔/英飞凌收敛", "evidence_id": "E14"},
+      {"node": "锂/材料", "risk_type": "价格周期", "exposure": "中", "desc": "2024锂价暴跌65.6%,上游亏损,后续涨价风险", "evidence_id": "E18"}
+    ],
+    "localization_map": [
+      {"node": "蓝牙SoC(中低端)", "localization_pct": 80, "domestic_alt": ["杰理", "中科蓝讯", "恒玄"], "maturity": "已量产主导", "evidence_id": "E15"},
+      {"node": "高端SoC/高通/苹果自研", "localization_pct": 20, "domestic_alt": ["恒玄追赶高端"], "maturity": "追赶", "evidence_id": "E13"},
+      {"node": "IP核/EDA", "localization_pct": 5, "domestic_alt": ["国产EDA早期"], "maturity": "空白/早期", "evidence_id": "E17"},
+      {"node": "声学/电池/结构", "localization_pct": 90, "domestic_alt": ["歌尔", "立讯", "珠海冠宇"], "maturity": "国产主导", "evidence_id": "E10"}
+    ],
+    "procurement_strategy": [
+      {"node": "蓝牙SoC(中低端)", "象限": "①/强", "play": "国产多供(杰理/中科蓝讯/恒玄)充分竞价,但锁中高端产能"},
+      {"node": "高端SoC/先进制程/EDA", "象限": "①真命门", "play": "绑定关系+提前锁产能,长期布局国产替代,规避管制路径"},
+      {"node": "声学/组装代工", "象限": "③隐形咽喉", "play": "薄利但关键:绑定+扶持二供,保供优先于压价"},
+      {"node": "整机组装ODM", "象限": "④红海", "play": "充分竞价+中越多地产能分散关税地缘风险"},
+      {"node": "稀土/磁材", "象限": "③隐形咽喉", "play": "锁长协+关注出口政策,必要时绑定上游磁材厂"}
+    ]
+  },
+  "evidence": [
+    {"id": "E1", "claim": "TWS蓝牙SoC占BOM约13-18%", "value": 4.5, "unit": "USD", "source_type": "拆解实测", "source_ref": "TechInsights: Huawei FreeBuds Pro 4 SoC占BOM13.45%, Galaxy Buds3 Pro 18.14%", "lang": "英", "as_of": "2024", "confidence": "高", "scope": "单机"},
+    {"id": "E2", "claim": "MEMS麦克风x3成本", "value": 2.0, "unit": "USD", "source_type": "研报估算", "source_ref": "iFixit/Counterpoint TWS teardown + 行业BOM", "lang": "英", "as_of": "2024", "confidence": "中", "scope": "单机"},
+    {"id": "E3", "claim": "扬声器单元成本", "value": 2.0, "unit": "USD", "source_type": "研报估算", "source_ref": "天风证券 TWS拆解/行业估算", "lang": "中", "as_of": "2024", "confidence": "中", "scope": "单机"},
+    {"id": "E4", "claim": "电池组成本$2-3", "value": 3.0, "unit": "USD", "source_type": "拆解实测", "source_ref": "Happiest Kitchen / iFixit $30 TWS teardown", "lang": "英", "as_of": "2024", "confidence": "中", "scope": "单机"},
+    {"id": "E5", "claim": "PCB/结构/电源成本", "value": 6.0, "unit": "USD", "source_type": "研报估算", "source_ref": "Fomalhaut/券商拆解 + 用户TWS调研报告", "lang": "英", "as_of": "2024", "confidence": "中", "scope": "单机"},
+    {"id": "E6", "claim": "组装工时成本", "value": 3.0, "unit": "USD", "source_type": "研报估算", "source_ref": "中信证券 消费电子代工", "lang": "中", "as_of": "2024", "confidence": "中", "scope": "单机"},
+    {"id": "E7", "claim": "锂上游2024毛利大幅收缩", "value": 8, "unit": "%", "source_type": "财报实数", "source_ref": "Ganfeng Lithium 2024 annual results (Morningstar/TipRanks): 营收-42.66%,净亏20.7亿", "lang": "英", "as_of": "2024", "confidence": "中", "scope": "公司整体"},
+    {"id": "E8", "claim": "隔膜/磁材毛利(估)", "value": 18, "unit": "%", "source_type": "LLM估算", "source_ref": "材料价周期下行推断,缺直接分部出处", "lang": "中", "as_of": "2024", "confidence": "低", "scope": "公司整体"},
+    {"id": "E9", "claim": "恒玄科技2024综合毛利率34.71%(蓝牙音频占62%营收)", "value": 34.7, "unit": "%", "source_type": "财报实数", "source_ref": "恒玄科技(688608)2024年报(巨潮);营收32.63亿+49.94%", "lang": "中", "as_of": "2024", "confidence": "高", "scope": "公司整体"},
+    {"id": "E9b", "claim": "Knowles 2024 TTM毛利43.87%(消费麦克风承压)", "value": 43.87, "unit": "%", "source_type": "财报实数", "source_ref": "Knowles Corp (KN) 2024 financials; CMM分部2024Q2毛利同比-550bp", "lang": "英", "as_of": "2024", "confidence": "高", "scope": "公司整体"},
+    {"id": "E9c", "claim": "珠海冠宇2024消费类锂电毛利25.69%", "value": 25.69, "unit": "%", "source_type": "财报实数", "source_ref": "珠海冠宇(688772)2024年报", "lang": "中", "as_of": "2024", "confidence": "高", "scope": "业务分部:消费电池"},
+    {"id": "E10", "claim": "歌尔智能声学整机2024Q2毛利13.6%", "value": 13.6, "unit": "%", "source_type": "财报实数", "source_ref": "Goertek 2024 H1/Q2 results (LongPort/Futu): 智能声学整机营收128亿+38.2%", "lang": "英", "as_of": "2024", "confidence": "高", "scope": "业务分部:智能声学整机(Q2)"},
+    {"id": "E11", "claim": "立讯消费电子2024H1毛利10.49%", "value": 10.5, "unit": "%", "source_type": "财报实数", "source_ref": "Luxshare 2024 interim results", "lang": "英", "as_of": "2024", "confidence": "高", "scope": "消费电子(H1)"},
+    {"id": "E12", "claim": "Apple产品线FY2024毛利37.2%", "value": 37.2, "unit": "%", "source_type": "财报实数", "source_ref": "Apple FY2024 10-K/8-K (SEC): 产品净销售$294.9B,产品毛利$84.5B", "lang": "英", "as_of": "2024", "confidence": "高", "scope": "Apple产品线"},
+    {"id": "E13", "claim": "蓝牙音频SoC市场$14.8亿,多强竞争", "value": 1481, "unit": "百万USD", "source_type": "研报估算", "source_ref": "Bluetooth Audio SoC market report 2024(Valuates/QYResearch);玩家高通/Airoha/恒玄/中科蓝讯/Realtek/杰理", "lang": "英", "as_of": "2024", "confidence": "中", "scope": "行业"},
+    {"id": "E14", "claim": "楼氏2024年底剥离消费MEMS麦克风业务", "value": null, "unit": "", "source_type": "财报实数", "source_ref": "Knowles 2024: sold Consumer MEMS Microphone business Dec 2024", "lang": "英", "as_of": "2024", "confidence": "高", "scope": "行业"},
+    {"id": "E15", "claim": "中低端蓝牙SoC国产化主导", "value": 80, "unit": "%", "source_type": "研报估算", "source_ref": "潮电智库/CINNO + 杰理/中科蓝讯/恒玄出货", "lang": "中", "as_of": "2024", "confidence": "中", "scope": "行业"},
+    {"id": "E16", "claim": "中美关税推动TWS产能迁越南", "value": 30, "unit": "%", "source_type": "研报估算", "source_ref": "Reuters/Nikkei tariff coverage 2025 + 用户TWS调研报告", "lang": "英", "as_of": "2025", "confidence": "中", "scope": "行业"},
+    {"id": "E17", "claim": "EDA/IP/先进制程受美出口管制", "value": null, "unit": "", "source_type": "财报实数", "source_ref": "US BIS Entity List / EAR", "lang": "英", "as_of": "2024", "confidence": "高", "scope": "行业"},
+    {"id": "E18", "claim": "2024碳酸锂均价9.05万元/吨,同比-65.6%", "value": -65.6, "unit": "%", "source_type": "财报实数", "source_ref": "Ganfeng 2024 results / 行业数据", "lang": "英", "as_of": "2024", "confidence": "高", "scope": "行业"}
+  ]
+}

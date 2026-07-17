@@ -1,0 +1,17 @@
+{
+  "_doc": "B 类 上游图谱。只画【层级结构 + 每层角色】,不列公司(公司放到 supplier_profiles,在横向对比阶段给)。每个关键件映射一块积木,展开多层上游(tier0→tier3)。代码据此出产业链图谱(mermaid,仅角色)。",
+  "product": "TWS耳机(示例)",
+  "chains": [
+    {
+      "component": "主控SoC",
+      "block_ref": "soc",
+      "tiers": [
+        {"tier": "tier0", "role": "成品SoC", "desc": "蓝牙基带+音频DSP+电源管理,fabless设计"},
+        {"tier": "tier1", "role": "IP核/EDA", "desc": "CPU架构授权+芯片设计工具"},
+        {"tier": "tier2", "role": "晶圆代工", "desc": "制造(TWS多用成熟制程)"},
+        {"tier": "tier3", "role": "硅片/光刻", "desc": "成熟制程通常不下钻"}
+      ]
+    }
+  ],
+  "_note": "每条 chain 复制对应 block 的层级结构,删掉与本产品无关的层。公司名一律不进 B——只画'有哪几层、每层干什么'。话语权热点字段从 block 继承,供 D 类。"
+}
