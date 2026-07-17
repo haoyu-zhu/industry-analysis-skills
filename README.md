@@ -31,3 +31,7 @@ cp -r supply-chain-analysis ~/.claude/skills/
 同系列另外两个模块：[公司分析](https://github.com/haoyu-zhu/company-analysis-skills) · [金融 / 投资](https://github.com/haoyu-zhu/finance-skills)
 
 作者主页：<https://haoyu-zhu.github.io/me/>
+
+## 许可
+
+[MIT](LICENSE) © 2026 haoyu-zhu
